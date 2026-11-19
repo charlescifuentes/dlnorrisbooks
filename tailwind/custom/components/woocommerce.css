@@ -13,7 +13,7 @@
  *
  * Sections: 1 Foundations · 2 Store container & banner · 3 Buttons ·
  * 4 Notices · 5 Shop archive · 6 Single product · 7 Cart · 8 Checkout ·
- * 9 My Account.
+ * 9 My Account · 10 Store block pages · 11 Gift cards (YITH).
  */
 
 /* ==========================================================================
@@ -318,10 +318,13 @@
 	@apply block h-auto w-full border border-border shadow-[0_25px_50px_-18px_rgba(0,0,0,0.25)];
 }
 
-/* Summary (right). */
-.woocommerce div.product .summary,
+/* Summary (right). WooCommerce's `.woocommerce div.product div.summary
+ * { width: 48% }` (woocommerce-layout.css) out-specifies / out-orders a plain
+ * width here, leaving the summary at half of its 7fr grid track — so the width
+ * is forced like the gallery's above. */
+.woocommerce div.product div.summary,
 .woocommerce div.product .entry-summary {
-	@apply w-full;
+	width: 100% !important;
 	float: none !important;
 	margin: 0 !important;
 	padding: 0 !important;
@@ -694,4 +697,253 @@
 
 .wc-store-content .wc-block-components-notice-banner > svg {
 	@apply fill-current;
+}
+
+/* ==========================================================================
+   11. Gift cards — YITH WooCommerce Gift Cards (free)
+   --------------------------------------------------------------------------
+   The gift card product page swaps WooCommerce's add-to-cart form for YITH's
+   `form.gift-cards_form` (image picker → amount pills → delivery info → qty +
+   button) and adds a live card preview under the product image. YITH's own
+   stylesheet floats each input to 70% beside an inline label, and Tailwind
+   preflight strips every input to borderless/transparent, so the fields were
+   invisible. These rules restyle it in the store's register: eyebrow labels
+   above underlined editorial fields (as on checkout), outlined pills for the
+   amounts (as the store buttons), and a cream framed preview card.
+
+   YITH also prints an inline stylesheet coloured from its "main colour"
+   option (black by default), several with !important — the selectors here
+   are deliberately more specific than those so the brand colours win.
+   ========================================================================== */
+
+/* The theme turns `form.cart` into a flex row for qty + button; the gift card
+ * form is a stacked form, so restore block flow (the qty + button row below
+ * gets its own flex). */
+.woocommerce div.product form.gift-cards_form {
+	@apply mb-8 block;
+}
+
+/* Step headings ("Choose your image", "Set an amount", "Delivery info"). */
+.woocommerce div.product form.gift-cards_form h3 {
+	@apply font-editorial text-espresso mt-8 mb-4 text-xl font-normal italic first:mt-0;
+}
+
+/* Sub-group headings ("Recipient info", "Your info") as eyebrows. */
+.woocommerce div.product form.gift-cards_form h5 {
+	@apply text-eyebrow tracking-eyebrow text-slate mt-6 mb-2 font-sans font-semibold uppercase;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	> h5:first-child {
+	@apply mt-0;
+}
+
+/* Amount pills. */
+.woocommerce div.product form.gift-cards_form .gift-cards-list {
+	@apply flex flex-wrap gap-3;
+}
+
+.woocommerce div.product form.gift-cards_form .gift-cards-list > h3 {
+	@apply mb-1 w-full;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-cards-list
+	button.ywgc-amount-buttons {
+	@apply border-border-strong font-editorial text-espresso m-0 inline-flex min-w-20 cursor-pointer items-center justify-center rounded-full border bg-transparent px-5 py-2.5 text-base transition-colors duration-200;
+	line-height: 1.2;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-cards-list
+	button.ywgc-amount-buttons:hover {
+	@apply border-espresso;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-cards-list
+	button.ywgc-amount-buttons.selected_button {
+	@apply border-espresso bg-espresso text-cream;
+}
+
+/* The label is wc_price() markup, which the store-wide `.amount` rule colours
+ * coffee — inherit the pill's colour instead (cream when selected). */
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-cards-list
+	button.ywgc-amount-buttons
+	.amount {
+	color: inherit;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-cards-list
+	button.ywgc-amount-buttons:focus-visible {
+	@apply outline-accent outline-2 outline-offset-2;
+}
+
+/* Delivery fields: label above an underlined field, full width (YITH floats
+ * the input to 70% beside an inline 46px-tall label). */
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content {
+	@apply mb-0;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	> div {
+	@apply mb-5;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	label {
+	@apply text-caption text-coffee mb-1 block text-left font-sans;
+	line-height: 1.5;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	input,
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	textarea {
+	@apply border-border-strong font-editorial text-foreground block w-full max-w-full rounded-none border-0 border-b bg-transparent px-0 py-2 text-base transition-colors duration-200;
+	float: none;
+	box-shadow: none;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	textarea {
+	@apply border-border-strong mt-1 min-h-28 border px-3;
+	resize: vertical;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	input:focus,
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.gift-card-content-editor.step-content
+	textarea:focus {
+	@apply border-espresso outline-none;
+}
+
+.woocommerce div.product form.gift-cards_form .ywgc-empty-recipient-note {
+	@apply text-caption text-slate -mt-3 mb-4 block w-full text-left font-sans font-normal;
+	float: none;
+}
+
+/* Image picker — framed thumbnails, selected one ringed in espresso. */
+.woocommerce div.product form.gift-cards_form .ywgc-choose-design-preview {
+	@apply mb-0;
+}
+
+.woocommerce div.product form.gift-cards_form .ywgc-design-list ul {
+	@apply m-0 flex flex-wrap gap-3 p-0;
+}
+
+.woocommerce div.product form.gift-cards_form .ywgc-design-list ul li {
+	@apply m-0 p-0;
+}
+
+.woocommerce div.product form.gift-cards_form .ywgc-preset-image {
+	border: 1px solid var(--color-border) !important;
+	@apply rounded-none p-1;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.ywgc-preset-image.selected_image_parent {
+	border: 2px solid var(--color-espresso) !important;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.ywgc-preset-image.selected_image_parent::after {
+	@apply bg-espresso;
+}
+
+.woocommerce
+	div.product
+	form.gift-cards_form
+	.ywgc-design-list
+	.ywgc-preset-image
+	img {
+	@apply size-24 object-cover sm:size-28;
+}
+
+/* Qty + add to cart row. */
+.woocommerce div.product form.gift-cards_form .gift_card_template_button {
+	@apply mt-8 flex flex-wrap items-center gap-4;
+}
+
+/* Live preview card under the product image. */
+.woocommerce div.product .ywgc-main-form-preview-container {
+	@apply border-border bg-cream mt-6 min-h-0 border p-6 shadow-none;
+}
+
+.woocommerce div.product .ywgc-main-form-preview-container hr {
+	@apply border-border my-4 border-0 border-t;
+}
+
+.woocommerce div.product .ywgc-form-preview-title {
+	@apply font-editorial text-espresso text-lg font-normal;
+}
+
+.woocommerce div.product .ywgc-form-preview-amount {
+	@apply font-editorial text-coffee text-lg font-normal;
+}
+
+.woocommerce div.product .ywgc-form-preview-from-to-container {
+	@apply font-editorial text-foreground text-base leading-relaxed;
+}
+
+.woocommerce div.product .ywgc-form-preview-from,
+.woocommerce div.product .ywgc-form-preview-to {
+	@apply text-eyebrow tracking-eyebrow text-slate font-sans font-semibold uppercase;
+}
+
+.woocommerce div.product .ywgc-form-preview-separator {
+	@apply bg-sand my-4 h-px w-10;
+}
+
+.woocommerce div.product .ywgc-form-preview-message {
+	@apply font-editorial m-0 text-base text-neutral-500 italic;
+}
+
+/* My Account → Gift Cards: the table already picks up `.shop_table`; just
+ * tame the status cell and the per-row "view order" button. */
+.woocommerce table.my_account_giftcards .ywgc-view-order.button {
+	@apply px-4 py-1.5;
 }
