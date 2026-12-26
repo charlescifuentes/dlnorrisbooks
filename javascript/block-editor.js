@@ -71,6 +71,12 @@ wp.domReady(() => {
 		label: 'Lead',
 	});
 
+	// Boxed message, e.g. the PDF note on the Bookshop page.
+	wp.blocks.registerBlockStyle('core/paragraph', {
+		name: 'notice',
+		label: 'Notice',
+	});
+
 	// Add additional block editor modifications here. For example, you could
 	// register another block style:
 	//

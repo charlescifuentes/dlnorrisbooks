@@ -72,11 +72,95 @@ function dlnorrisbooks_wc_render_banner( $eyebrow, $title ) {
 }
 
 /**
+ * The Bookshop page, but only on the first, unsearched view of the shop, where
+ * its featured image and editor content are shown.
+ *
+ * @return WP_Post|null
+ */
+function dlnorrisbooks_wc_shop_landing_page() {
+	if ( ! is_shop() || is_search() || is_paged() ) {
+		return null;
+	}
+
+	$dlnorrisbooks_shop_id = wc_get_page_id( 'shop' );
+
+	return $dlnorrisbooks_shop_id > 0 ? get_post( $dlnorrisbooks_shop_id ) : null;
+}
+
+/**
+ * Shop image header: the Bookshop page's featured image with the title card
+ * used by the Page Banner block.
+ *
+ * @param WP_Post $page Bookshop page.
+ */
+function dlnorrisbooks_wc_render_image_header( $page ) {
+	?>
+	<section class="banner banner--shop not-prose">
+		<div class="banner__media">
+			<?php
+			echo get_the_post_thumbnail(
+				$page,
+				'full',
+				array(
+					'class'         => 'banner__image',
+					'sizes'         => '100vw',
+					'loading'       => 'eager',
+					'fetchpriority' => 'high',
+				)
+			);
+			?>
+		</div>
+		<div class="banner__inner">
+			<div class="banner__card">
+				<h1 class="banner__label"><?php echo esc_html( get_the_title( $page ) ); ?></h1>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * Bookshop introduction: the page's editor content, in its own band above the
+ * products.
+ */
+function dlnorrisbooks_wc_shop_intro() {
+	$dlnorrisbooks_page = dlnorrisbooks_wc_shop_landing_page();
+
+	if ( ! $dlnorrisbooks_page || '' === trim( $dlnorrisbooks_page->post_content ) ) {
+		return;
+	}
+
+	// Not `the_content`: plugins append sharing buttons and the like to it.
+	$dlnorrisbooks_intro = has_blocks( $dlnorrisbooks_page )
+		? do_blocks( $dlnorrisbooks_page->post_content )
+		: wpautop( $dlnorrisbooks_page->post_content );
+	$dlnorrisbooks_intro = do_shortcode( shortcode_unautop( wptexturize( $dlnorrisbooks_intro ) ) );
+	?>
+	<section class="shop-intro" aria-label="<?php esc_attr_e( 'Introduction', 'dlnorrisbooks' ); ?>">
+		<div <?php dlnorrisbooks_content_class( 'entry-content' ); ?>>
+			<?php echo wp_filter_content_tags( $dlnorrisbooks_intro ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</div>
+	</section>
+	<?php
+}
+add_action( 'woocommerce_before_main_content', 'dlnorrisbooks_wc_shop_intro', 6 );
+
+// The intro band above replaces WooCommerce's own output of the same content.
+remove_action( 'woocommerce_archive_description', 'woocommerce_product_archive_description', 10 );
+
+/**
  * Full-width shop banner. Rendered above the container, so WooCommerce's own
  * product header title is suppressed just below to avoid a duplicate heading.
  */
 function dlnorrisbooks_wc_shop_banner() {
 	if ( ! is_shop() && ! is_product_taxonomy() ) {
+		return;
+	}
+
+	$dlnorrisbooks_page = dlnorrisbooks_wc_shop_landing_page();
+
+	if ( $dlnorrisbooks_page && has_post_thumbnail( $dlnorrisbooks_page ) ) {
+		dlnorrisbooks_wc_render_image_header( $dlnorrisbooks_page );
 		return;
 	}
 

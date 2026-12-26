@@ -33,6 +33,20 @@
 }
 
 /**
+ * "Notice" paragraph style: a boxed message that stands out from body copy.
+ * Unlayered so it overrides Tailwind Typography and the content gutter.
+ */
+.prose-dlnorrisbooks p.is-style-notice {
+	@apply border-tertiary-500 bg-mist text-espresso my-10 border px-6 py-5 text-center sm:px-10 sm:py-7;
+}
+
+/* Keep the box inside the page gutter, level with the text around it. */
+.entry-content > p.is-style-notice {
+	width: calc(100% - 3rem);
+	max-width: calc(var(--container-content) - 3rem);
+}
+
+/**
  * Editorial drop cap.
  *
  * Applied when the core Paragraph block's "Drop cap" option is enabled (which

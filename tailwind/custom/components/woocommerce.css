@@ -87,6 +87,55 @@
 	@apply pb-12;
 }
 
+/* Image header: the title card sits low so it doesn't cover the storefront. */
+.banner--shop .banner__inner {
+	@apply items-end pb-6 sm:pb-10;
+}
+
+/* Beats WooCommerce's `img { height: auto }`; crops from the bottom only, so
+ * wide screens keep the shop sign. */
+.banner--shop .banner__image {
+	@apply h-full max-w-none object-top;
+}
+
+/* Introduction (the Bookshop page's editor content). */
+.shop-intro {
+	@apply w-full bg-cream py-14 lg:py-20;
+}
+
+/* Text stays at reading width even though new blocks default to Wide. */
+.shop-intro
+	.entry-content
+	> :is(p, h2, h3, h4, ul, ol):not(.is-style-notice) {
+	@apply max-w-content;
+}
+
+.shop-intro .entry-content > :first-child {
+	@apply mt-0;
+}
+
+.shop-intro .entry-content > :last-child {
+	@apply mb-0;
+}
+
+/* The stock Lead grey is too pale on cream. */
+.shop-intro .entry-content > p.is-style-lead {
+	@apply text-espresso;
+}
+
+/* Book titles: darker than the prose accent, which misses AA on cream. */
+.shop-intro .entry-content a:not(.wp-element-button) {
+	@apply text-coffee underline decoration-1 underline-offset-4;
+}
+
+.shop-intro .entry-content a:not(.wp-element-button):hover {
+	@apply text-espresso decoration-2;
+}
+
+.shop-intro .entry-content a:focus-visible {
+	@apply outline-2 outline-offset-2 outline-espresso;
+}
+
 /* Breadcrumb — quiet, uppercase, above the toolbar. */
 .woocommerce .woocommerce-breadcrumb {
 	@apply mb-10 font-sans text-eyebrow font-semibold tracking-eyebrow text-slate uppercase;
