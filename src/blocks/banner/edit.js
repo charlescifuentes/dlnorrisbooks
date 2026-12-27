@@ -95,7 +95,7 @@ export default function Edit({ attributes, setAttributes }) {
 				<div className="banner__inner">
 					<div className="banner__card">
 						<RichText
-							tagName="p"
+							tagName="h1"
 							className="banner__label"
 							value={label}
 							onChange={(value) =>

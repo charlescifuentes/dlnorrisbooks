@@ -64,7 +64,7 @@ $dlnorrisbooks_wrapper = get_block_wrapper_attributes( array( 'class' => 'banner
 	<div class="banner__inner">
 		<?php if ( '' !== $dlnorrisbooks_label ) : ?>
 			<div class="banner__card">
-				<p class="banner__label"><?php echo wp_kses_post( $dlnorrisbooks_label ); ?></p>
+				<h1 class="banner__label"><?php echo wp_kses_post( $dlnorrisbooks_label ); ?></h1>
 			</div>
 		<?php endif; ?>
 	</div>
