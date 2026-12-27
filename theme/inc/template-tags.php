@@ -278,11 +278,9 @@ if ( ! function_exists( 'dlnorrisbooks_site_branding' ) ) :
 		if ( has_custom_logo() ) {
 			the_custom_logo();
 		} else {
-			$tag = is_front_page() && ! is_paged() ? 'h1' : 'p';
-
+			// Never an H1: each page's own content provides it.
 			printf(
-				'<%1$s class="site-branding__title"><a href="%2$s" rel="home" class="site-branding__link">%3$s</a></%1$s>',
-				$tag, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				'<p class="site-branding__title"><a href="%1$s" rel="home" class="site-branding__link">%2$s</a></p>',
 				esc_url( home_url( '/' ) ),
 				esc_html( get_bloginfo( 'name' ) )
 			);
